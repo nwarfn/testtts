@@ -2,16 +2,16 @@
   <img src="assets/readme/icon.png" width="128" alt="BCD">
 </p>
 
-<h1 align="center">BCD</h1>
+<h1 align="center">NexPlay</h1>
 
 <p align="center">
-  <b>Windows games on iPhone and iPad.</b><br>
+  <b>Windows PC games on iPhone and iPad.</b><br>
   A fast, controller-friendly launcher with Steam, GOG and Epic Games built in.<br>
   <sub>Beta. Game compatibility varies by title and device.</sub>
 </p>
 
 <p align="center">
-  <a href="https://github.com/thebcd69/bcd-games/releases/latest/download/BCD.ipa"><b>Download the IPA</b></a>
+  <a href="https://github.com/nwarfn/testtts/releases/latest/download/NexPlay.ipa"><b>Download the IPA</b></a>
   &nbsp;·&nbsp; <a href="#install">Install</a>
   &nbsp;·&nbsp; <a href="#games">Games</a>
   &nbsp;·&nbsp; <a href="https://discord.gg/43TmupTVug">Discord</a>
@@ -60,7 +60,7 @@ x64 code on Apple's chips, and DXMT plus BCD's Direct3D 12 runtime draw with Met
 signs in to Steam, downloads the games you own, and starts them directly or through
 Valve's own Steam client (BCD Dock).
 
-BCD is a fork of [Madeira](https://github.com/willfaust/Madeira) by Will Faust and its
+NexPlay is a rebranded fork of [Madeira](https://github.com/willfaust/Madeira) by Will Faust and its
 contributors (see [Credits](#credits)).
 
 ### Free Apple ID
@@ -239,7 +239,7 @@ How well a game runs varies a lot; many games do not start yet.
      Classic or SideStore, add `https://thebcd69.github.io/bcd-games/source.json` under Sources,
      or open the [source page](https://thebcd69.github.io/bcd-games/) on your iPhone or iPad for
      one-tap Add buttons. The source is by [le0-VV](https://github.com/le0-VV).
-   - **From the IPA:** download [`BCD.ipa`](https://github.com/thebcd69/bcd-games/releases/latest/download/BCD.ipa)
+   - **From the IPA:** download [`NexPlay.ipa`](https://github.com/nwarfn/testtts/releases/latest/download/NexPlay.ipa)
      from the latest [release](https://github.com/thebcd69/bcd-games/releases) and install it with
      SideStore, AltStore or LiveContainer.
 2. Open BCD. Setup walks you through JIT, LocalDevVPN, Steam and the extra runtimes.
@@ -271,7 +271,7 @@ submodules at the release's pins.
 
 ## License
 
-BCD is free software under the GNU General Public License, version 3 ([LICENSE](LICENSE)),
+NexPlay is free software under the GNU General Public License, version 3 ([LICENSE](LICENSE)),
 with the Madeira Converter Exception ([LICENSE-EXCEPTION.md](LICENSE-EXCEPTION.md)).
 Madeira's own code is under version 3 or (at your option) any later version; BCD's own
 files (marked "BCD Material" in their headers) are under version 3 only, so BCD as a whole
