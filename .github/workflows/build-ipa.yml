@@ -6437,8 +6437,10 @@ jobs:
           MIN=$(plutil -extract MinimumOSVersion raw build-out/Madeira.xcarchive/Products/Applications/Madeira.app/Info.plist)
           python3 tools/check-availability-warnings.py --min "$MIN" build archive.log ntdll.log win32u.log
 
-      - name: Package the BCD unsigned IPA
-        run: python3 tools/ota-variants.py package build-out/Madeira.xcarchive/Products/Applications/Madeira.app build-out ${{ steps.bn.outputs.n }}
+      - name: Package the NexPlay unsigned IPA
+        run: |
+          python3 tools/ota-variants.py package build-out/Madeira.xcarchive/Products/Applications/Madeira.app build-out ${{ steps.bn.outputs.n }}
+          mv build-out/BCD-0.1.${{ steps.bn.outputs.n }}-unsigned.ipa build-out/NexPlay-0.1.${{ steps.bn.outputs.n }}-unsigned.ipa
 
       - name: Publish unsigned NexPlay IPA artifact
         uses: actions/upload-artifact@v4
