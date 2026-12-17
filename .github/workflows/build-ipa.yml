@@ -6,11 +6,8 @@ name: Build NexPlay IPA (unsigned)
 
 on:
   workflow_dispatch:
-  # Paused while builds run on the owner's Mac (2026-10-13). To build on push
-  # to main again, uncomment the three lines below.
-  # push:
-  #   branches: [main]
-  #   paths: [".github/workflows/build-ipa.yml"]
+  push:
+    branches: [main]
 
 # A push and a manual dispatch seconds apart used to start two parallel
 # multi-hour macOS jobs on the same commit.
@@ -22,17 +19,23 @@ jobs:
   build:
     # Fork builds are enabled; the IPA is published as a GitHub Actions artifact.
     runs-on: macos-15
-    # contents: write only so the token can see DRAFT releases, which is where
-    # the Metal Shader Converter installer is kept (drafts are not public).
-    # Nothing in this job creates, edits or pushes anything.
     permissions:
-      contents: write
+      contents: read
       actions: read
     timeout-minutes: 360
     steps:
       - uses: actions/checkout@v4
         with:
           submodules: recursive
+
+      - name: Generate NexPlay app icon
+        shell: bash
+        run: |
+          brew install librsvg
+          ICON="app/Madeira/Assets.xcassets/AppIcon.appiconset"
+          rsvg-convert -w 1024 -h 1024 assets/branding/nexplay-icon.svg > "$ICON/AppIcon-1024.png"
+          cp "$ICON/AppIcon-1024.png" "$ICON/AppIcon-Dark-1024.png"
+          cp "$ICON/AppIcon-1024.png" "$ICON/AppIcon-Tinted-1024.png"
 
       # ContentView.swift uses glassEffect(.regular, in:), which needs the
       # iOS 26 SDK. The runner defaults to Xcode 16.4 (iOS 18.5), so pick the
@@ -6435,35 +6438,11 @@ jobs:
       - name: Package the BCD unsigned IPA
         run: python3 tools/ota-variants.py package build-out/Madeira.xcarchive/Products/Applications/Madeira.app build-out ${{ steps.bn.outputs.n }}
 
-      # Over-the-air install: sign with the owner's certificate (kept in the
-      # owner's PRIVATE bucket, never in the repository) and put the signed BCD IPA
-      # and its installation pages (7-day pre-signed links) in the same bucket.
-      # A signing/upload failure is caught by the private-bucket gate below.
-      - name: Sign for OTA install (private bucket)
-        id: ota
-        continue-on-error: true
-        env:
-          B2_KEY_ID: ${{ secrets.B2_KEY_ID }}
-          B2_APP_KEY: ${{ secrets.B2_APP_KEY }}
-          B2_S3_ENDPOINT: ${{ secrets.B2_S3_ENDPOINT }}
-          B2_SIGN_BUCKET: ${{ secrets.B2_SIGN_BUCKET }}
-          SIGN_P12_PASSWORD: ${{ secrets.SIGN_P12_PASSWORD }}
-          OTA_MAIL_USER: ${{ secrets.OTA_MAIL_USER }}
-          OTA_MAIL_APP_PASSWORD: ${{ secrets.OTA_MAIL_APP_PASSWORD }}
-          OTA_MAIL_TO: ${{ secrets.OTA_MAIL_TO }}
-          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
-          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
-          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
-          R2_BUCKET: ${{ secrets.R2_BUCKET }}
-        run: bash tools/sign-and-publish-ota.sh build-out/BCD-0.1.${{ steps.bn.outputs.n }}-unsigned.ipa ${{ steps.bn.outputs.n }}
-
-      # Fork builds publish an unsigned IPA artifact. Sign it with your own
-      # sideloading certificate after download; no private signing secrets are required.
-      - name: Upload NexPlay unsigned IPA
+      - name: Publish unsigned NexPlay IPA artifact
         uses: actions/upload-artifact@v4
         with:
           name: NexPlay-unsigned-IPA
-          path: build-out/*-unsigned.ipa
+          path: build-out/*.ipa
           if-no-files-found: error
           retention-days: 14
 
