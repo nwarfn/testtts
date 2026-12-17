@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/readme/icon.png" width="128" alt="BCD">
+  <img src="assets/branding/nexplay-icon.svg" width="128" alt="NexPlay">
 </p>
 
 <h1 align="center">NexPlay</h1>
@@ -55,7 +55,7 @@
 
 *Marvel's Spider-Man Remastered, recorded on an iPhone 17 Pro Max.*
 
-BCD runs Windows PC games on iOS and iPadOS. Wine provides Windows, FEX runs x86 and
+NexPlay runs Windows PC games on iOS and iPadOS. Wine provides Windows, FEX runs x86 and
 x64 code on Apple's chips, and DXMT plus BCD's Direct3D 12 runtime draw with Metal. BCD
 signs in to Steam, downloads the games you own, and starts them directly or through
 Valve's own Steam client (BCD Dock).
@@ -234,15 +234,11 @@ How well a game runs varies a lot; many games do not start yet.
 
 ## Install
 
-1. Get BCD one of two ways:
-   - **From the AltStore / SideStore source** (installs BCD and keeps it updated): in AltStore
-     Classic or SideStore, add `https://thebcd69.github.io/bcd-games/source.json` under Sources,
-     or open the [source page](https://thebcd69.github.io/bcd-games/) on your iPhone or iPad for
-     one-tap Add buttons. The source is by [le0-VV](https://github.com/le0-VV).
-   - **From the IPA:** download [`NexPlay.ipa`](https://github.com/nwarfn/testtts/releases/latest/download/NexPlay.ipa)
-     from the latest [release](https://github.com/thebcd69/bcd-games/releases) and install it with
-     SideStore, AltStore or LiveContainer.
-2. Open BCD. Setup walks you through JIT, LocalDevVPN, Steam and the extra runtimes.
+1. Open the **Actions** tab in this repository and select **Build NexPlay IPA**.
+2. Run the workflow on `main` and wait for it to finish successfully.
+3. Download the **NexPlay-unsigned-IPA** artifact from that workflow run.
+4. Sign the unsigned IPA with your own signing setup, then install it using SideStore, AltStore or LiveContainer.
+5. Open NexPlay. Setup walks you through JIT, LocalDevVPN, Steam and the extra runtimes.
 
 ## Reporting a problem
 
@@ -264,8 +260,7 @@ demand from its pinned catalog entry and verifies its SHA-256 checksum.
 
 ## Building
 
-The build is the workflow [.github/workflows/build-ipa.yml](.github/workflows/build-ipa.yml)
-and the scripts it runs under `build/` and `tools/`, step by step. Every release also carries
+The build is the workflow [.github/workflows/build-ipa.yml](.github/workflows/build-ipa.yml) and the scripts it runs under `build/` and `tools/`. GitHub Actions publishes an unsigned IPA artifact for each successful build. Every source release should also carry
 `BCD-source.tar.xz`, the complete source of that release: this repository and all its
 submodules at the release's pins.
 
