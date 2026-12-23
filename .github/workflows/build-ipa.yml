@@ -8,8 +8,6 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-  push:
-    branches: [main]
 
 # A push and a manual dispatch seconds apart used to start two parallel
 # multi-hour macOS jobs on the same commit.
@@ -22,7 +20,7 @@ jobs:
     # Fork builds are enabled; the IPA is published as a GitHub Actions artifact.
     runs-on: macos-15
     permissions:
-      contents: read
+      contents: write
       actions: read
     timeout-minutes: 360
     steps:
@@ -6449,6 +6447,14 @@ jobs:
           path: build-out/*.ipa
           if-no-files-found: error
           retention-days: 14
+
+      - name: Publish IPA to GitHub Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ipa-build-${{ github.run_number }}
+          name: NexPlay IPA build ${{ github.run_number }}
+          prerelease: true
+          files: build-out/*.ipa
 
       # Full logs as an artifact -- the annotations above are truncated, and
       # digging them out of the raw job log is painful.
